@@ -1,0 +1,61 @@
+/* PAGE LAYOUT */
+.layout {
+  display: flex;
+  width: 100%;
+}
+
+.content {
+  width: 100%;
+  padding: 20px;
+  background: #fffaf2;
+}
+
+/* TITLE */
+.dashboard-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #6A3F12;
+  margin-bottom: 25px;
+}
+
+/* GRID */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+/* CARDS */
+.stat-card {
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  text-align: center;
+  color: white;
+  font-family: "Poppins", sans-serif;
+}
+
+.stat-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.stat-card p {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+/* COLORS */
+.yellow { background: #f7d774; color: #4b3607; }
+.orange { background: #f0a23b; }
+.gold { background: #d7a340; }
+.brown { background: #8b5e2b; }
+.dark { background: #6a3f12; }
+
+/* LOADING */
+.loading {
+  text-align: center;
+  padding: 30px;
+  font-size: 20px;
+  color: #6A3F12;
+}

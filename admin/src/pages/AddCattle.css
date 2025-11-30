@@ -1,0 +1,50 @@
+.add-wrapper {
+  padding: 25px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.add-form input,
+.add-form select {
+  padding: 12px;
+  border: 1.6px solid #d9d9d9;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.submit-btn {
+  padding: 14px;
+  background: #6a3f12;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-btn:disabled {
+  background: #b28c6a;
+}
+
+.popup {
+  margin-top: 20px;
+  padding: 20px;
+  background: #eaffea;
+  border: 1px solid #6aa16a;
+  border-radius: 10px;
+  text-align: center;
+}
