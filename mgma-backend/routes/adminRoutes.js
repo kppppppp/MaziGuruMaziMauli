@@ -1,12 +1,14 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+
 const Admin = require("../models/Admin");
 const Adoption = require("../models/Adoption");
 const Cattle = require("../models/Cattle");
+
 const router = express.Router();
 
-// LOGIN
+// ---------------- LOGIN ----------------
 router.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
@@ -23,42 +25,43 @@ router.post("/login", async (req, res) => {
   res.json({ token });
 });
 
-// ADMIN DASHBOARD STATS
+// ---------------- DASHBOARD STATS ----------------
 router.get("/stats", async (req, res) => {
-  const totalCattle = await Cattle.countDocuments();
-  const totalAdoptions = await Adoption.countDocuments();
+  try {
+    const totalCattle = await Cattle.countDocuments();
+    const adoptions = await Adoption.find();
 
-  const totalRevenue = await Adoption.aggregate([
-    { $match: { status: "approved" } },
-    { $group: { _id: null, total: { $sum: "$amount" } } }
-  ]);
+    const totalAdoptions = adoptions.length;
+    const totalDonations = adoptions.reduce((sum, a) => sum + a.amount, 0);
 
-  const revenue = totalRevenue[0]?.total || 0;
-  const developerCut = revenue * 0.10;
-  const shelterRevenue = revenue * 0.90;
+    const yourRevenue = totalDonations * 0.10; // 10%
 
-  res.json({
-    totalCattle,
-    totalAdoptions,
-    revenue,
-    developerCut,
-    shelterRevenue
-  });
+    res.json({
+      totalCattle,
+      totalAdoptions,
+      totalDonations,
+      yourRevenue,
+      recent: adoptions.slice(0, 5),
+    });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ msg: "Server Error" });
+  }
 });
 
-// GET ALL ADOPTION REQUESTS
+// ---------------- ADOPTION LIST ----------------
 router.get("/adoptions", async (req, res) => {
-  const list = await Adoption.find().populate("cow");
+  const list = await Adoption.find().populate("cattleId");
   res.json(list);
 });
 
-// APPROVE
+// ---------------- APPROVE ----------------
 router.post("/approve/:id", async (req, res) => {
   await Adoption.findByIdAndUpdate(req.params.id, { status: "approved" });
   res.json({ msg: "Approved" });
 });
 
-// REJECT
+// ---------------- REJECT ----------------
 router.post("/reject/:id", async (req, res) => {
   await Adoption.findByIdAndUpdate(req.params.id, { status: "rejected" });
   res.json({ msg: "Rejected" });

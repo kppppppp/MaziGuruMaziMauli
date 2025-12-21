@@ -3,36 +3,35 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 
+console.log("Connecting to MongoDB...");
+
+// ROUTES
+const otpRoutes = require("./routes/otpRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const cattleRoutes = require("./routes/cattleRoutes");
 const adoptionRoutes = require("./routes/adoptionRoutes");
+const userRoutes = require("./routes/userRoutes");
 
-const app = express();   // ⭐ CREATE APP FIRST
+const app = express();
 
-// ⭐ FIXED CORS OPTIONS
-const corsOptions = {
-  origin: ["http://localhost:5173", "http://localhost:5174", "http://localhost:5175"],
-  credentials: true,
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-};
+// CORS
+app.use(
+  cors({
+    origin: (origin, callback) => callback(null, true),
+    credentials: true,
+  })
+);
 
-// ⭐ APPLY CORS BEFORE ROUTES
-app.use(cors(corsOptions));
-
-// BODY PARSER
+// MIDDLEWARE
 app.use(express.json());
-
-// STATIC FILES
 app.use("/uploads", express.static("uploads"));
 
 // ROUTES
-const userRoutes = require("./routes/userRoutes");
 app.use("/api/users", userRoutes);
-
 app.use("/api/admin", adminRoutes);
 app.use("/api/cattle", cattleRoutes);
 app.use("/api/adoptions", adoptionRoutes);
+app.use("/api/otp", otpRoutes);   // ✅ ADDED THIS LINE
 
 // MONGO CONNECTION
 mongoose

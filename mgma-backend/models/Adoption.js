@@ -8,7 +8,7 @@ const adoptionSchema = new mongoose.Schema({
   city: String,
   amount: Number,
   paymentScreenshot: String,
-  status: { type: String, default: "Pending" }, // Pending, Approved, Rejected
+  status: { type: String, default: "Pending" },
   date: { type: Date, default: Date.now }
 });
 
